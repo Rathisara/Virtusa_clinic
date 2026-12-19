@@ -1,0 +1,6 @@
+﻿/**
+ * doctors module - routes
+ * Defines Express route endpoints and middleware bindings for the doctors module.
+ * TODO: Implement during module development.
+ */
+
