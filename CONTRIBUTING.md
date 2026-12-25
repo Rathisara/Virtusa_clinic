@@ -1,43 +1,122 @@
-# Contributing Guidelines
+# CONTRIBUTING.md
 
-Welcome to the Healthcare Clinic Appointment & Telehealth Management Platform repository. Follow these team guidelines to keep collaboration smooth across our 6-developer team.
+## Contribution Guidelines
 
-## Branching Strategy
+All team members must follow this workflow when contributing to the Virtusa Clinic project.
 
-- **`main`**: Protected integration branch. Keep `main` clean and deployable at all times. Do not commit directly to `main` once feature development begins.
-- **Feature branches**: Create a branch from `main` for every task or module change:
-  - `feature/<module>-<short-description>` (e.g., `feature/appointments-booking-api`)
-  - `fix/<module>-<short-description>` (e.g., `fix/scheduling-slot-overlap`)
-  - `docs/<short-description>` (e.g., `docs/oracle-erd-update`)
+## 1. Before Starting
 
-## Module Ownership & Modularity
+- Make sure you have access to the GitHub repository.
+- Clone the repository.
+- Pull the latest changes from `main`.
+- Understand the task before starting development.
 
-- Keep changes scoped to your assigned module under `backend/src/modules/<module>/` and `frontend/src/pages/<role>/`.
-- Follow the standard 5-file backend module pattern:
-  - `<entity>.controller.js`
-  - `<entity>.service.js`
-  - `<entity>.repository.js`
-  - `<entity>.routes.js`
-  - `<entity>.validation.js`
-- Coordinate with the team before modifying shared files (`backend/src/app.js`, `backend/src/config/`, `frontend/src/routes/`, or shared components).
+```bash
+git clone https://github.com/Rathisara/Virtusa_clinic.git
+cd Virtusa_clinic
+git checkout main
+git pull origin main
+```
 
-## Commit Guidelines
+## 2. Branch Naming
 
-Write clear, concise commit messages using the imperative mood:
+Do not work directly on the `main` branch.
 
-- `feat(appointments): add appointment creation endpoint`
-- `fix(patients): handle missing contact number validation`
-- `docs(api): update postman collection for telehealth`
-- `chore(backend): configure error handling middleware`
+Create a separate branch for every task.
 
-## Pull Request Checklist
+**Format:**
 
-1. Pull the latest `main` and rebase or merge cleanly into your feature branch.
-2. Verify that no `.env` files, credentials, secrets, `node_modules/`, build outputs, or OS files are staged.
-3. Verify that both frontend and backend start/build cleanly without regressions.
-4. Keep PRs focused on a single feature or fix and request at least one teammate review before merging.
+```text
+type/module/task-id-description
+```
 
-## Security & Secrets
+**Examples:**
 
-- Never commit `.env` files, Oracle Database credentials, JWT secrets, or API keys.
-- Use `.env.example` to document newly added environment variables with placeholder values only.
+```text
+feature/appointments/TASK-014-booking
+fix/auth/TASK-021-login-error
+docs/project/TASK-030-update-readme
+```
+
+Use these branch types:
+
+- `feature/` – New functionality
+- `fix/` – Bug fixes
+- `docs/` – Documentation changes
+- `refactor/` – Code improvements
+
+Create a branch:
+
+```bash
+git checkout -b feature/appointments/TASK-014-booking
+```
+
+## 3. Commit Guidelines
+
+Use clear and meaningful commit messages.
+
+**Format:**
+
+```text
+type(scope): short description
+```
+
+Examples:
+
+```text
+feat(appointments): implement appointment booking
+fix(auth): resolve login validation issue
+docs(readme): update project instructions
+refactor(database): improve connection handling
+```
+
+Commit your changes:
+
+```bash
+git add .
+git commit -m "feat(appointments): implement appointment booking"
+```
+
+## 4. Push Your Branch
+
+```bash
+git push -u origin feature/appointments/TASK-014-booking
+```
+
+## 5. Pull Request
+
+After completing your task:
+
+1. Open the GitHub repository.
+2. Create a Pull Request from your branch into `main`.
+3. Provide a clear title and description.
+4. Mention the task or issue being addressed.
+5. Request a team member to review the changes.
+6. Resolve review comments before merging.
+
+Do not merge your own changes without the required review.
+
+## 6. Team Rules
+
+- Never push directly to `main`.
+- Do not commit `.env` files, credentials or private data.
+- Do not overwrite another team member's work.
+- Keep commits focused on one task.
+- Inform the team about important changes.
+- Resolve merge conflicts carefully.
+- Keep your branch updated with the latest approved changes.
+
+## 7. Final Checklist
+
+Before creating a Pull Request:
+
+- [ ] Changes are related to the assigned task.
+- [ ] No unnecessary files or dependencies were added.
+- [ ] No credentials or sensitive information are included.
+- [ ] Relevant checks have been completed.
+- [ ] Commit messages follow the agreed format.
+- [ ] Changes are pushed to your own branch.
+
+---
+
+**Remember:** Every contribution must be reviewed before becoming part of the `main` branch.
